@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Giris bali kalk</title>
+<style>
+  body { font-family: Arial; margin: 20px; }
+  table { border-collapse: collapse; width: 100%; margin-top: 15px; }
+  th, td { border: 1px solid #aaa; padding: 6px; text-align: center; }
+  th { background: #eee; }
+</style>
+</head>
+<body>
+<h2>Giris ballari</h2>
+<button onclick="telebelerGoster()">Telebeleri Goster</button>
+
+<table id="Table">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>clq1</th>
+      <th>clq2</th>
+      <th>clq3</th>
+      <th>Seminar</th>
+      <th>Att</th>
+      <th>Freew.</th>
+      <th>Bal</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<script>
+async function telebelerGoster() {
+  const res = await fetch('connect.php');  // fetch connect.php den data almaq ucundur
+  const data = await res.json();  // res ise hemin alinmis melumati httpdan jsona cevirir
+  const tbody = document.querySelector('#Table tbody');
+  tbody.innerHTML = '';
+
+  data.forEach(s => { //s-student
+    const score = calcScore(s);
+    //sira elave etmek ucun +=
+    // ` ` stringleri ve variable-leri  birlesdirmek ucun  
+    tbody.innerHTML += `    
+      <tr>
+        <td>${s.name}</td>
+        <td>${s.colloquium1}</td>
+        <td>${s.colloquium2}</td>
+        <td>${s.colloquium3}</td>
+        <td>${s.seminar}</td>
+        <td>${s.attendance}</td>
+        <td>${s.freelance}</td>
+        <td><b>${score.toFixed(2)}</b></td>
+      </tr>`;
+  });
+}
+
+//kollokviumlar + seminar bolunur sayina sonra alinan vurulur 3e , uzerine davamiyyet ile serbest is gelinir
+function calcScore(s) {
+  const ortalama = (Number(s.colloquium1) + Number(s.colloquium2) + Number(s.colloquium3) + Number(s.seminar)) / 4;
+  return ortalama * 3 + Number(s.attendance) + Number(s.freelance);
+}
+</script>
+</body>
+</html>
